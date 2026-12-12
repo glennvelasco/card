@@ -1,0 +1,41 @@
+/* Scoped contact-card opening. The real homepage styles continue below it. */
+.hero.h13.cc-cover{position:relative;isolation:isolate;display:block;width:100%;height:100svh;min-height:760px;padding:28px 24px 20px;background:#0b0c0d;color:#f5f3ef;overflow:hidden}
+.hero.h13.cc-cover:before{display:none}.hero.h13.cc-cover:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0006 0%,#0002 40%,#0005 62%,#000e 100%);pointer-events:none}
+.cc-cover .cc-backdrop{position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:59% 50%}
+.cc-cover .cc-layout{display:flex;flex-direction:column;position:relative;height:100%;width:100%;max-width:440px;margin:0 auto}
+.cc-cover .cc-layout>header{display:block;padding-bottom:24px}
+.hero.h13.cc-cover h1.cc-signature{font-size:0;line-height:0;width:170px;margin:0;padding:0}
+.cc-cover .cc-signature img{display:block;width:100%;height:auto}
+.cc-cover .cc-strap{font-size:13px;font-weight:350;line-height:1.4;margin:16px 0 0;letter-spacing:0;text-transform:none}
+.cc-cover .cc-strap span{display:block;margin-top:4px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.cc-cover .cc-hero-bottom{margin-top:auto}
+.cc-cover .cc-address{display:block;font-size:14px;line-height:1.5;margin:0 0 20px;color:#f5f3ef;text-decoration:none}
+.cc-cover .cc-address:hover{text-decoration:underline;text-underline-offset:4px}
+.cc-cover .cc-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid #ffffff42;background:#0007}
+.cc-cover .cc-actions a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;font-size:15px;color:#f5f3ef;text-decoration:none}
+.cc-cover .cc-actions a+a{border-left:1px solid #ffffff42}.cc-cover .cc-actions a:hover{background:#ffffff18}
+.cc-cover .cc-save{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:15px 18px;margin-top:14px;background:#f5f3ef;color:#15171a;font-size:17px;font-weight:450;text-decoration:none}
+.cc-cover .cc-save:hover{background:#ddd9d0}
+.cc-cover svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.hero.h13.cc-cover nav.cc-explore{display:block;margin:18px 0 0;padding:0}
+.hero.h13.cc-cover nav.cc-explore a{position:static;display:flex;justify-content:center;align-items:center;gap:8px;min-height:32px;padding:0;font-size:12px;font-weight:400;letter-spacing:.06em;text-transform:uppercase;color:#f5f3ef;text-decoration:none;line-height:1.4}
+.hero.h13.cc-cover nav.cc-explore a:hover{text-decoration:underline;text-underline-offset:4px}
+.cc-cover a:focus-visible{outline:2px solid currentColor;outline-offset:4px}.cc-compare{display:inline-block;margin:16px 0;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+@media(min-width:900px){.hero.h13.cc-cover{padding-top:40px;min-height:800px}.cc-cover .cc-layout{max-width:440px;margin-left:clamp(32px,9vw,180px)}.cc-cover .cc-backdrop{object-position:65% 50%}.hero.h13.cc-cover:after{background:linear-gradient(90deg,#000b,#0002 70%),linear-gradient(#0003,#0000 40%,#000b)}.hero.h13.cc-cover h1.cc-signature{width:200px}}
+@media(max-width:360px){.hero.h13.cc-cover{padding-inline:20px}.cc-cover .cc-actions a{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* The homepage's true SVG stroke animation, scoped to this white signature. */
+.hero.h13.cc-cover h1.cc-signature{position:relative}
+.cc-cover .cc-signature svg.sig{position:absolute;inset:0;display:block;width:100%;height:100%;fill:none;stroke:none;pointer-events:none}
+.cc-cover .cc-signature svg.sig>path{fill:#fff;stroke:none}
+.cc-sig-pre .cc-cover .cc-signature img{visibility:hidden;animation:cc-signature-safe 0s 2.6s forwards}
+.cc-sig-run .cc-cover .cc-signature img{visibility:hidden;animation:none}
+@keyframes cc-signature-safe{to{visibility:visible}}
+
+/* A quiet sweep every three seconds, starting after the signature completes. */
+.cc-cover .cc-save{position:relative;isolation:isolate;overflow:hidden;transition:background-color .2s,box-shadow .2s}
+.cc-cover .cc-save::after{content:"";position:absolute;inset:-60% auto -60% 0;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.72),transparent);transform:translateX(-180%) skewX(-12deg);pointer-events:none;animation:cc-contact-sweep 3s cubic-bezier(.25,.1,.25,1) 2.8s infinite both}
+@keyframes cc-contact-sweep{0%{transform:translateX(-180%) skewX(-12deg)}44%,100%{transform:translateX(420%) skewX(-12deg)}}
+@media(hover:hover){.cc-cover .cc-save:hover{background:#fff;box-shadow:0 3px 18px #ffffff12}}
+@media(prefers-reduced-motion:reduce){.cc-sig-pre .cc-cover .cc-signature img,.cc-sig-run .cc-cover .cc-signature img{visibility:visible;animation:none}.cc-cover .cc-signature svg.sig{display:none}.cc-cover .cc-save{transition:none}.cc-cover .cc-save::after{display:none;animation:none}}
